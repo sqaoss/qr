@@ -129,9 +129,11 @@ Examples: `feat/svg-output`, `fix/batch-collisions`, `chore/update-deps`.
    changed.
 4. Open a PR and fill in the template.
 
-CI runs lint, typecheck and the unit suite, plus the e2e suite on Node 22.12.0,
-22, 24 and 26 on Linux and on Node 26 on Windows. Releases are automatic from
-`main` via semantic-release — never bump the version by hand.
+On a pull request, CI runs lint, typecheck and the unit suite, plus the e2e
+suite on Node 22.12.0, 22, 24 and 26 on Linux and on Node 26 on Windows. It
+skips a PR that only changes contributor docs (the `paths-ignore` list in
+`.github/workflows/ci.yml`). Releases are automatic from `main` via
+semantic-release — never bump the version by hand.
 
 ## Security
 

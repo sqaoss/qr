@@ -1,10 +1,21 @@
 name: CI
 
+# Pull requests only: on `main`, release.yml runs lint, typecheck and both test
+# suites itself before it publishes.
 on:
-  push:
-    branches: [main]
   pull_request:
     branches: [main]
+    # Only files that cannot fail a job here: biome.json turns Markdown formatting
+    # off and excludes `.claude/`. Not on the list: README.md, LICENSE and skills/,
+    # which e2e checks in the packed tarball, and the issue templates, because
+    # `biome check` fails on badly formatted YAML.
+    paths-ignore:
+      - AGENTS.md
+      - CONTRIBUTING.md
+      - SECURITY.md
+      - '.claude/**'
+      - .github/pull_request_template.md
+  workflow_dispatch:
 
 # Nothing here writes to the repository; stated rather than left to the
 # repository's default token permissions.

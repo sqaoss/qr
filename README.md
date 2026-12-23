@@ -3,7 +3,7 @@
 Generate QR codes (PNG/SVG) from code, the terminal, or AI agents (MCP + skill).
 
 [![npm](https://img.shields.io/npm/v/@sqaoss/qr)](https://www.npmjs.com/package/@sqaoss/qr)
-[![CI](https://github.com/sqaoss/qr/actions/workflows/ci.yml/badge.svg)](https://github.com/sqaoss/qr/actions/workflows/ci.yml)
+[![Release](https://github.com/sqaoss/qr/actions/workflows/release.yml/badge.svg)](https://github.com/sqaoss/qr/actions/workflows/release.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 Every time a link needs to end up on a poster, a flyer or a sticker, it turns
