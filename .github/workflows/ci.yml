@@ -1,10 +1,20 @@
 name: CI
 
+# Pull requests only: on `main`, release.yml runs lint, typecheck and both test
+# suites itself before it publishes.
 on:
-  push:
-    branches: [main]
   pull_request:
     branches: [main]
+    # Only files that no job here reads. README.md, LICENSE and skills/ are in the
+    # packed tarball that e2e checks, and `biome check` fails on badly formatted
+    # YAML, issue templates included, so those still run CI.
+    paths-ignore:
+      - AGENTS.md
+      - CONTRIBUTING.md
+      - SECURITY.md
+      - '.claude/**'
+      - .github/pull_request_template.md
+  workflow_dispatch:
 
 # Nothing here writes to the repository; stated rather than left to the
 # repository's default token permissions.
